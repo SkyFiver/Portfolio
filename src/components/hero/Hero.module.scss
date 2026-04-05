@@ -1,0 +1,128 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  @include flex-center;
+  padding: calc(#{$header-height} + #{$spacing-3xl}) $container-padding $spacing-4xl;
+  overflow: hidden;
+}
+
+.bgAccent {
+  position: absolute;
+  top: -120px;
+  right: -180px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba($color-primary, 0.08) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+
+  @include mobile {
+    width: 350px;
+    height: 350px;
+    top: -80px;
+    right: -100px;
+  }
+}
+
+.content {
+  text-align: center;
+  max-width: 680px;
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.greeting {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  color: $color-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.name {
+  @include heading-xl;
+  color: $color-text;
+  margin-bottom: $spacing-sm;
+}
+
+.title {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-lg;
+
+  @include mobile {
+    font-size: $font-size-xl;
+  }
+}
+
+.tagline {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  color: $color-primary;
+  margin-bottom: $spacing-md;
+
+  @include mobile {
+    font-size: $font-size-base;
+  }
+}
+
+.description {
+  @include body-text;
+  max-width: 540px;
+  margin: 0 auto $spacing-2xl;
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-md;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btnPrimary,
+.btnOutline {
+  padding: $spacing-md $spacing-2xl;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-sm;
+  transition: all $transition-base;
+
+  @include mobile {
+    padding: $spacing-md $spacing-xl;
+    font-size: $font-size-sm;
+  }
+}
+
+.btnPrimary {
+  background: $color-primary;
+  color: $color-white;
+
+  &:hover {
+    background: $color-primary-dark;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba($color-primary, 0.3);
+  }
+}
+
+.btnOutline {
+  border: 1.5px solid $color-primary;
+  color: $color-primary;
+
+  &:hover {
+    background: $color-primary-bg;
+    transform: translateY(-2px);
+  }
+}

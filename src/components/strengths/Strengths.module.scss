@@ -1,0 +1,73 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.strengths {
+  @include section-padding;
+  background: $color-white;
+}
+
+.container {
+  @include container;
+  @include fade-in;
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.label {
+  @include section-label;
+  display: block;
+  text-align: center;
+}
+
+.heading {
+  @include heading-lg;
+  text-align: center;
+  margin-bottom: $spacing-3xl;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: $spacing-lg;
+
+  @include tablet {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  @include flex-center;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-2xl $spacing-lg;
+  background: $color-bg;
+  border-radius: $radius-md;
+  border: 1px solid transparent;
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: $color-primary-light;
+    background: $color-white;
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+  }
+}
+
+.icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.cardLabel {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text;
+  text-align: center;
+}

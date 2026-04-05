@@ -1,0 +1,30 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  padding: $spacing-2xl 0;
+  border-top: 1px solid $color-border-light;
+}
+
+.container {
+  @include container;
+  @include flex-between;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+
+  @include mobile {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.name {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.copy {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}

@@ -1,0 +1,84 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.about {
+  @include section-padding;
+  background: $color-white;
+}
+
+.container {
+  @include container;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: $spacing-4xl;
+  align-items: start;
+  @include fade-in;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: $spacing-2xl;
+  }
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.label {
+  @include section-label;
+  display: block;
+}
+
+.heading {
+  @include heading-lg;
+  margin-bottom: $spacing-lg;
+}
+
+.bio {
+  @include body-text;
+  margin-bottom: $spacing-md;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.textBlock {
+  max-width: 520px;
+}
+
+.skillsBlock {
+  background: $color-bg;
+  border-radius: $radius-md;
+  padding: $spacing-2xl;
+}
+
+.skillsTitle {
+  @include heading-md;
+  margin-bottom: $spacing-lg;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.tag {
+  display: inline-block;
+  padding: $spacing-sm $spacing-lg;
+  background: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text;
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: $color-primary;
+    color: $color-primary;
+    background: $color-primary-bg;
+  }
+}

@@ -1,0 +1,116 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.card {
+  @include card;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    @include card-hover;
+
+    .preview {
+      transform: scale(1.02);
+    }
+  }
+}
+
+.preview {
+  height: 220px;
+  @include flex-center;
+  transition: transform $transition-base;
+  overflow: hidden;
+
+  @include mobile {
+    height: 180px;
+  }
+}
+
+.previewLabel {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  padding: $spacing-md;
+}
+
+.body {
+  padding: $spacing-xl;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-sm;
+}
+
+.description {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.6;
+  margin-bottom: $spacing-lg;
+}
+
+.details {
+  margin-bottom: $spacing-lg;
+  flex: 1;
+}
+
+.detail {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+  font-size: $font-size-sm;
+  line-height: 1.5;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.detailLabel {
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  white-space: nowrap;
+  min-width: 70px;
+}
+
+.detailText {
+  color: $color-text-secondary;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-lg;
+}
+
+.tag {
+  padding: $spacing-xs $spacing-md;
+  background: $color-primary-bg;
+  color: $color-primary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-full;
+}
+
+.btn {
+  width: 100%;
+  padding: $spacing-md;
+  background: $color-bg;
+  color: $color-text;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-sm;
+  transition: all $transition-base;
+
+  &:hover {
+    background: $color-primary;
+    color: $color-white;
+  }
+}

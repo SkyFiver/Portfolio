@@ -1,0 +1,82 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.contact {
+  @include section-padding;
+}
+
+.container {
+  @include container;
+  max-width: 600px;
+  text-align: center;
+  @include fade-in;
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.label {
+  @include section-label;
+  display: block;
+}
+
+.heading {
+  @include heading-lg;
+  margin-bottom: $spacing-md;
+}
+
+.subtitle {
+  @include body-text;
+  margin-bottom: $spacing-3xl;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-3xl;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.infoLabel {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $color-text-muted;
+}
+
+.infoValue {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  color: $color-text;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.cta {
+  display: inline-block;
+  padding: $spacing-lg $spacing-3xl;
+  background: $color-primary;
+  color: $color-white;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-sm;
+  transition: all $transition-base;
+
+  &:hover {
+    background: $color-primary-dark;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba($color-primary, 0.3);
+  }
+}
